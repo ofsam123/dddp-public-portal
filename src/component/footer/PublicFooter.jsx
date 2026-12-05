@@ -52,6 +52,7 @@ const PublicFooter = ({ withYear = (path) => path, showCta = true }) => {
 
                 <nav className="site-footer__column" aria-label="Platform">
                     <h3>Platform</h3>
+                    <Link to="/scorecard">Citizen Scorecard</Link>
                     <Link to="/about">About DDDP</Link>
                     <Link to="/dpat/assessment">DPAT assessment</Link>
                     <a href={REPORTING_URL} target="_blank" rel="noopener noreferrer">

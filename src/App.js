@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Home from './component/header/Home';
 
@@ -38,6 +38,7 @@ const DpatPerformancePage = lazyRoute(() => import('./component/dpat/DpatPerform
 const DpatDistrictPage = lazyRoute(() => import('./component/dpat/DpatDistrictPage'));
 const DpatAssessmentGuide = lazyRoute(() => import('./component/dpat/DpatAssessmentGuide'));
 const DevelopmentDimensionPage = lazyRoute(() => import('./component/explore/DevelopmentDimensionPage'));
+const CitizenScorecard = lazyRoute(() => import('./component/scorecard/CitizenScorecard'));
 
 function App() {
   return (
@@ -79,6 +80,8 @@ function App() {
             <Route path='/dpat/performance-analysis/districts/:districtId' element={<DpatDistrictPage />} />
             <Route path='/data-statistics/development-dimension' element={<DevelopmentDimensionPage />} />
             <Route path='/development-dimension' element={<DevelopmentDimensionPage />} />
+            <Route path='/scorecard' element={<CitizenScorecard />} />
+            <Route path='/score-card' element={<Navigate to="/scorecard" replace />} />
             <Route path='/apr/mmda' element={<PublicRouteShell page="mmda-apr" />} />
             <Route path='/apr/rcc' element={<PublicRouteShell page="rcc-apr" />} />
 

@@ -14,6 +14,7 @@ const NAV_ICONS = {
     cloud: <><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18Z" /></>,
     layers: <><path d="M12 3l9 5-9 5-9-5 9-5Z" /><path d="M3 13l9 5 9-5" /></>,
     doc: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5" /><path d="M9 13h6" /><path d="M9 17h4" /></>,
+    score: <><path d="M12 3.2l2.1 4.4 4.8.7-3.5 3.4.8 4.8L12 14.2 7.8 16.5l.8-4.8L5.1 8.3l4.8-.7L12 3.2Z" /></>,
 }
 
 const NavIcon = ({ name }) => <svg viewBox="0 0 24 24" aria-hidden="true">{NAV_ICONS[name]}</svg>
@@ -26,6 +27,12 @@ const NAV_ITEMS = [
         children: [
             { label: 'Performance analysis', description: 'Official final DPAT results, rankings and district scorecards.', href: '/dpat/performance-analysis', icon: 'chart' },
             { label: 'DPAT assessment', description: 'How the District Performance Assessment Tool works.', href: '/dpat/assessment', icon: 'clipboard' },
+        ],
+    },
+    {
+        label: 'Score card',
+        children: [
+            { label: 'Citizen Scorecard', description: 'Citizens rate their MMDCE. These ratings make up 20% of the evaluation.', href: '/scorecard', icon: 'score' },
         ],
     },
     {
