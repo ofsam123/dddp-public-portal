@@ -21,6 +21,7 @@ const { createSchoolProfileLoader } = require('./publicSchools')
 const { createDpatPublicService, DpatPublicError } = require('./dpatPublic')
 const { createLisaPublicService, LisaPublicError, LISA_ROUTE_PREFIX } = require('./lisaPublic')
 const { createLisaClimateService, LisaClimateError, CLIMATE_ROUTE_PREFIX } = require('./lisaClimate')
+const { createScorecardMiddleware } = require('./scorecardPublic')
 
 const PORT = Number(process.env.PORT || 3001)
 const BUILD_DIR = path.resolve(__dirname, '..', 'build')
@@ -564,8 +565,15 @@ const sendStaticFile = (request, requestPath, response) => {
     }
 }
 
+const scorecardMiddleware = createScorecardMiddleware()
+
 const server = http.createServer(async (request, response) => {
     const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`)
+
+    if (requestUrl.pathname === '/api/public/scorecard' || requestUrl.pathname.startsWith('/api/public/scorecard/')) {
+        await scorecardMiddleware(request, response)
+        return
+    }
 
     if (request.method === 'GET' && requestUrl.pathname === '/api/public/geography') {
         await handlePublicGeography(response)
